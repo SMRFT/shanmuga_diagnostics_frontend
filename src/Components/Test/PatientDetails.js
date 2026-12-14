@@ -882,6 +882,19 @@ const PatientDetails = () => {
     return totalMinutes ? totalMinutes * 60 : null;
   };
 
+  const formatBarcodeDateIST = (value) => {
+    if (!value || value === "Unknown") return null;
+    const str = String(value).trim();
+    const hasTz = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(str);
+    const iso = str.includes("T") ? str : str.replace(" ", "T");
+    const utcDate = new Date(hasTz ? iso : `${iso}Z`);
+    if (isNaN(utcDate.getTime())) return String(value);
+    const istDate = new Date(
+      utcDate.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }),
+    );
+    return format(istDate, "MMM dd, yyyy hh:mm a");
+  };
+
   const formatTimeRemaining = (seconds) => {
     if (seconds === null || seconds === undefined || isNaN(seconds)) return null;
     const absSeconds = Math.abs(seconds);
@@ -1761,19 +1774,12 @@ const PatientDetails = () => {
                             Barcode By: {patient.barcode_by}
                           </PatientInfo>
                         )}
-                        {patient.barcode_date && (
+                        {patient.barcode_date &&
+                          formatBarcodeDateIST(patient.barcode_date) && (
                           <PatientInfo>
                             <Calendar size={14} />
                             Barcode Date:{" "}
-                            {format(
-                              new Date(
-                                new Date(patient.barcode_date).toLocaleString(
-                                  "en-US",
-                                  { timeZone: "Asia/Kolkata" },
-                                ),
-                              ),
-                              "MMM dd, yyyy hh:mm a",
-                            )}
+                            {formatBarcodeDateIST(patient.barcode_date)}
                           </PatientInfo>
                         )}
                         <PatientInfo>

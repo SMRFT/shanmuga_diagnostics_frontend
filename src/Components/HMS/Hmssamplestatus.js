@@ -525,6 +525,22 @@ const Checkbox = styled.input.attrs({ type: "checkbox" })`
   cursor: pointer;
 `;
 
+const Textarea = styled.textarea`
+  width: 100%;
+  min-width: 180px;
+  padding: 0.5rem;
+  border: 1px solid ${(props) => props.theme.colors.border};
+  border-radius: ${(props) => props.theme.borderRadius.md};
+  font-size: 0.875rem;
+  resize: vertical;
+  min-height: 60px;
+
+  &:focus {
+    outline: none;
+    border-color: ${(props) => props.theme.colors.primary};
+  }
+`;
+
 const ButtonGroup = styled.div`
   display: flex;
   gap: 0.5rem;
@@ -682,6 +698,7 @@ const HmsSampleStatus = () => {
   const [showModal, setShowModal] = useState(false);
   const [currentPatientTests, setCurrentPatientTests] = useState([]);
   const [selectedTests, setSelectedTests] = useState([]);
+  const [remarks, setRemarks] = useState({});
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [currentDateTime, setCurrentDateTime] = useState("");
@@ -694,6 +711,7 @@ const HmsSampleStatus = () => {
   const isSavedRef = useRef(isSaved);
   const selectedTestsRef = useRef(selectedTests);
   const currentPatientTestsRef = useRef(currentPatientTests);
+  const remarksRef = useRef(remarks);
 
   selectAllTestsRef.current = () => selectAllTests();
   saveAllTestsRef.current = () => saveAllTestsForPatient();
@@ -701,6 +719,7 @@ const HmsSampleStatus = () => {
   isSavedRef.current = isSaved;
   selectedTestsRef.current = selectedTests;
   currentPatientTestsRef.current = currentPatientTests;
+  remarksRef.current = remarks;
   // Add this function inside the component, before the useEffects
   const fetchPatientsByDate = async () => {
     setLoading(true);
@@ -817,21 +836,46 @@ const HmsSampleStatus = () => {
       currentPatientTestsRef.current = updated;
       return updated;
     });
+
+    if (status === "Sample Collected") {
+      setSelectedTests((prev) => {
+        const next = prev.includes(testId) ? prev : [...prev, testId];
+        selectedTestsRef.current = next;
+        return next;
+      });
+    } else {
+      setSelectedTests((prev) => {
+        const next = prev.filter((id) => id !== testId);
+        selectedTestsRef.current = next;
+        return next;
+      });
+    }
+
+    if (status !== "Cancelled") {
+      setRemarks((prev) => {
+        if (!(testId in prev)) return prev;
+        const updated = { ...prev };
+        delete updated[testId];
+        remarksRef.current = updated;
+        return updated;
+      });
+    }
+  };
+
+  const handleRemarksChange = (testId, value) => {
+    setRemarks((prev) => {
+      const updated = { ...prev, [testId]: value };
+      remarksRef.current = updated;
+      return updated;
+    });
   };
 
   const toggleSelectTest = (testId) => {
     const isCurrentlySelected = selectedTests.includes(testId);
-    let newSelected;
-    if (isCurrentlySelected) {
-      newSelected = selectedTests.filter((id) => id !== testId);
-      setSelectedTests(newSelected);
-      handleStatusChange(testId, "Pending");
-    } else {
-      newSelected = [...selectedTests, testId];
-      setSelectedTests(newSelected);
-      handleStatusChange(testId, "Sample Collected");
-    }
-    selectedTestsRef.current = newSelected;
+    handleStatusChange(
+      testId,
+      isCurrentlySelected ? "Pending" : "Sample Collected",
+    );
   };
 
   const saveAllTestsForPatient = async () => {
@@ -858,13 +902,46 @@ const HmsSampleStatus = () => {
         currentPatientTestsRef.current && currentPatientTestsRef.current.length > 0
           ? currentPatientTestsRef.current
           : currentPatientTests;
+      const activeRemarks = remarksRef.current || remarks;
 
-      // Check if at least one test is selected
-      if (activeSelectedTests.length === 0) {
-        setError("Please select at least one test to collect sample");
+      const resolvedTests = activePatientTests.map((test) => {
+        const effectiveStatus =
+          test.status === "Cancelled"
+            ? "Cancelled"
+            : activeSelectedTests.includes(test.test_id) ||
+                test.status === "Sample Collected"
+              ? "Sample Collected"
+              : "Pending";
+        return { ...test, effectiveStatus };
+      });
+
+      const hasActionableTest = resolvedTests.some(
+        (t) =>
+          t.effectiveStatus === "Sample Collected" ||
+          t.effectiveStatus === "Cancelled",
+      );
+
+      if (!hasActionableTest) {
+        setError("Please select at least one test to collect or cancel");
         setSuccessMessage(null);
         setTimeout(() => setError(null), 3000);
         return;
+      }
+
+      for (const test of resolvedTests) {
+        if (test.effectiveStatus === "Cancelled") {
+          const remarkText = activeRemarks[test.test_id];
+          if (!remarkText || remarkText.trim() === "") {
+            setError(
+              `Please provide cancellation remarks for test: ${
+                test.testname || test.test_name
+              }`,
+            );
+            setSuccessMessage(null);
+            setTimeout(() => setError(null), 3000);
+            return;
+          }
+        }
       }
 
       const formatDateTime = (date) => {
@@ -884,10 +961,10 @@ const HmsSampleStatus = () => {
       // Prepare data for POST (send all tests)
       const formattedData = {
         barcode: patient.barcode,
+        billnumber: patient.billnumber,
         date: formattedDate,
-        testdetails: activePatientTests.map((test) => {
-          const isSelected = activeSelectedTests.includes(test.test_id);
-          const status = isSelected ? "Sample Collected" : "Pending";
+        testdetails: resolvedTests.map((test) => {
+          const status = test.effectiveStatus;
 
           return {
             test_id: test.test_id,
@@ -896,10 +973,15 @@ const HmsSampleStatus = () => {
               status === "Sample Collected" ? currentTime : null,
             received_time: null,
             rejected_time: null,
+            cancelled_time: status === "Cancelled" ? currentTime : null,
             collectd_by: status === "Sample Collected" ? storedName : null,
             received_by: null,
             rejected_by: null,
-            remarks: null,
+            cancelled_by: status === "Cancelled" ? storedName : null,
+            remarks:
+              status === "Cancelled"
+                ? activeRemarks[test.test_id].trim()
+                : null,
           };
         }),
       };
@@ -931,14 +1013,27 @@ const HmsSampleStatus = () => {
           const patchData = {
             patient_id: patient.patient_id,
             barcode: patient.barcode,
-            testdetails: activePatientTests
-              .filter((test) => activeSelectedTests.includes(test.test_id))
-              .map((test) => ({
-                test_id: test.test_id,
-                samplestatus: "Sample Collected",
-                samplecollected_time: currentTime,
-                collectd_by: storedName,
-              })),
+            billnumber: patient.billnumber,
+            testdetails: resolvedTests
+              .filter(
+                (test) =>
+                  test.effectiveStatus === "Sample Collected" ||
+                  test.effectiveStatus === "Cancelled",
+              )
+              .map((test) => {
+                const isCancelled = test.effectiveStatus === "Cancelled";
+                return {
+                  test_id: test.test_id,
+                  samplestatus: test.effectiveStatus,
+                  samplecollected_time: isCancelled ? null : currentTime,
+                  collectd_by: isCancelled ? null : storedName,
+                  cancelled_time: isCancelled ? currentTime : null,
+                  cancelled_by: isCancelled ? storedName : null,
+                  remarks: isCancelled
+                    ? activeRemarks[test.test_id].trim()
+                    : null,
+                };
+              }),
           };
 
           const patchResult = await apiRequest(
@@ -987,6 +1082,9 @@ const HmsSampleStatus = () => {
         selectedTests.includes(test.test_id),
       );
 
+    setRemarks({});
+    remarksRef.current = {};
+
     if (allSelected) {
       setSelectedTests([]);
       selectedTestsRef.current = [];
@@ -1015,6 +1113,8 @@ const HmsSampleStatus = () => {
     setShowModal(true);
     setSelectedTests([]);
     selectedTestsRef.current = [];
+    setRemarks({});
+    remarksRef.current = {};
     setIsSaving(false);
     isSavingRef.current = false;
     setIsSaved(false);
@@ -1062,8 +1162,10 @@ const HmsSampleStatus = () => {
     setSuccessMessage(null);
     setSelectedTests([]);
     setCurrentPatientTests([]);
+    setRemarks({});
     selectedTestsRef.current = [];
     currentPatientTestsRef.current = [];
+    remarksRef.current = {};
     setIsSaving(false);
     isSavingRef.current = false;
     setIsSaved(false);
@@ -1394,6 +1496,7 @@ const HmsSampleStatus = () => {
                           <Th>Container Type</Th>
                           <Th>Department</Th>
                           <Th>Status</Th>
+                          <Th>Remarks</Th>
                           <Th title="Select all (Shift + A)">
                             <Checkbox
                               checked={
@@ -1442,7 +1545,23 @@ const HmsSampleStatus = () => {
                                 <option value="Sample Collected">
                                   Collected
                                 </option>
+                                <option value="Cancelled">Cancelled</option>
                               </Select>
+                            </Td>
+                            <Td>
+                              {test.status === "Cancelled" && (
+                                <Textarea
+                                  value={remarks[test.test_id] || ""}
+                                  onChange={(e) =>
+                                    handleRemarksChange(
+                                      test.test_id,
+                                      e.target.value,
+                                    )
+                                  }
+                                  placeholder="Enter cancellation remarks"
+                                  disabled={isSaving || isSaved}
+                                />
+                              )}
                             </Td>
                             <Td>
                               <Checkbox
