@@ -1248,6 +1248,19 @@ const Sidebar = () => {
                 </SidebarNavLink>
               </>
             )}
+            {role === "TANHU" && (
+              <>
+                <SidebarNavLink
+                  to="/HMSPatientOverview"
+                  onClick={() => setIsSidebarOpen(false)}
+                >
+                  <IconWrapper>
+                    <FaFileMedicalAlt />
+                  </IconWrapper>
+                  Report Dashboard
+                </SidebarNavLink>
+              </>
+            )}
 
             {role === "Doctor" && (
               <>
@@ -2367,566 +2380,566 @@ const Sidebar = () => {
               role === "GM" ||
               role === "Sales Executive" ||
               role === "Sales Person") && (
-              <>
-                <SidebarNavLink
-                  to="/MDashboard"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaChartPie />
-                  </IconWrapper>
-                  Dashboard
-                </SidebarNavLink>
-
-                <SidebarNavLink
-                  to="/RegisterDashboard"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaFileInvoiceDollar />
-                  </IconWrapper>
-                  Billing Dashboard
-                </SidebarNavLink>
-
-                <DropdownHeader
-                  isOpen={dropdowns.franchiseDetails}
-                  onClick={() => toggleDropdown("franchiseDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
+                <>
+                  <SidebarNavLink
+                    to="/MDashboard"
+                    onClick={() => setIsSidebarOpen(false)}
+                  >
                     <IconWrapper>
-                      <FaClinicMedical />
+                      <FaChartPie />
                     </IconWrapper>
-                    Franchise Management
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.franchiseDetails} />
-                </DropdownHeader>
+                    Dashboard
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.franchiseDetails}>
-                  <SubLink
-                    to="/FranchiseRegister"
+                  <SidebarNavLink
+                    to="/RegisterDashboard"
                     onClick={() => setIsSidebarOpen(false)}
                   >
-                    Franchise Register
-                  </SubLink>
-                  <SubLink
-                    to="/FranchiseList"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Franchise List
-                  </SubLink>
-                  <SubLink
-                    to="/FranchiseLocations"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Franchise Locations
-                  </SubLink>
-                  <SubLink
-                    to="/InactiveFranchises"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Inactive Franchises
-                  </SubLink>
-                  <SubLink
-                    to="/Barcodestock"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Barcode Stock
-                  </SubLink>
-                  <SubLink
-                    to="/Cancelledbill"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Cancelled Bill
-                  </SubLink>
-                  <SubLink
-                    to="/Cancelledbillreport"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Cancelled Bill Report
-                  </SubLink>
-                  <SubLink
-                    to="/MonthEndCalculation"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Month End Calculation
-                  </SubLink>
-                  <SubLink
-                    to="/FranchiseHomeCollection"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Home Collection
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.b2bDetails}
-                  onClick={() => toggleDropdown("b2bDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
                     <IconWrapper>
-                      <FaHandshake />
+                      <FaFileInvoiceDollar />
                     </IconWrapper>
-                    B2B Details
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.b2bDetails} />
-                </DropdownHeader>
+                    Billing Dashboard
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.b2bDetails}>
-                  <SubLink to="/B2B" onClick={() => setIsSidebarOpen(false)}>
-                    B2B Master
-                  </SubLink>
-                  <SubLink
-                    to="/B2BReport"
-                    onClick={() => setIsSidebarOpen(false)}
+                  <DropdownHeader
+                    isOpen={dropdowns.franchiseDetails}
+                    onClick={() => toggleDropdown("franchiseDetails")}
                   >
-                    B2B Report
-                  </SubLink>
-                  <SubLink
-                    to="/B2BApproval"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Approval
-                  </SubLink>
-                  <SubLink
-                    to="/B2BPackage"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Package
-                  </SubLink>
-                  <SubLink
-                    to="/B2BPackageApproval"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Package Approval
-                  </SubLink>
-                  <SubLink
-                    to="/B2BPackageList"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Package List
-                  </SubLink>
-                </DropdownContent>
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaClinicMedical />
+                      </IconWrapper>
+                      Franchise Management
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.franchiseDetails} />
+                  </DropdownHeader>
 
-                <SectionDivider />
+                  <DropdownContent isOpen={dropdowns.franchiseDetails}>
+                    <SubLink
+                      to="/FranchiseRegister"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Franchise Register
+                    </SubLink>
+                    <SubLink
+                      to="/FranchiseList"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Franchise List
+                    </SubLink>
+                    <SubLink
+                      to="/FranchiseLocations"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Franchise Locations
+                    </SubLink>
+                    <SubLink
+                      to="/InactiveFranchises"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Inactive Franchises
+                    </SubLink>
+                    <SubLink
+                      to="/Barcodestock"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Barcode Stock
+                    </SubLink>
+                    <SubLink
+                      to="/Cancelledbill"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Cancelled Bill
+                    </SubLink>
+                    <SubLink
+                      to="/Cancelledbillreport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Cancelled Bill Report
+                    </SubLink>
+                    <SubLink
+                      to="/MonthEndCalculation"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Month End Calculation
+                    </SubLink>
+                    <SubLink
+                      to="/FranchiseHomeCollection"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Home Collection
+                    </SubLink>
+                  </DropdownContent>
 
-                <DropdownHeader
-                  isOpen={dropdowns.patientDetails}
-                  onClick={() => toggleDropdown("patientDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
+                  <DropdownHeader
+                    isOpen={dropdowns.b2bDetails}
+                    onClick={() => toggleDropdown("b2bDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaHandshake />
+                      </IconWrapper>
+                      B2B Details
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.b2bDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.b2bDetails}>
+                    <SubLink to="/B2B" onClick={() => setIsSidebarOpen(false)}>
+                      B2B Master
+                    </SubLink>
+                    <SubLink
+                      to="/B2BReport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Report
+                    </SubLink>
+                    <SubLink
+                      to="/B2BApproval"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Approval
+                    </SubLink>
+                    <SubLink
+                      to="/B2BPackage"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Package
+                    </SubLink>
+                    <SubLink
+                      to="/B2BPackageApproval"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Package Approval
+                    </SubLink>
+                    <SubLink
+                      to="/B2BPackageList"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Package List
+                    </SubLink>
+                  </DropdownContent>
+
+                  <SectionDivider />
+
+                  <DropdownHeader
+                    isOpen={dropdowns.patientDetails}
+                    onClick={() => toggleDropdown("patientDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaUserInjured />
+                      </IconWrapper>
+                      Patient Details
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.patientDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.patientDetails}>
+                    <SubLink
+                      to="/AppointmentBooking"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Appointment Booking
+                    </SubLink>
+                    <SubLink
+                      to="/AppointmentList"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Appointment List
+                    </SubLink>
+                    <SubLink
+                      to="/PatientForm"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Registration
+                    </SubLink>
+                    <SubLink
+                      to="/EditPatient"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Edit Patient
+                    </SubLink>
+                    <SubLink
+                      to="/PatientRecordView"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Patient Record
+                    </SubLink>
+                    <SubLink to="/Estimate" onClick={() => setIsSidebarOpen(false)}>
+                      Bill Estimate
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.billingDetails}
+                    onClick={() => toggleDropdown("billingDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaReceipt />
+                      </IconWrapper>
+                      Billing
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.billingDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.billingDetails}>
+                    <SubLink
+                      to="/PatientBilling"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Diagnostics Billing
+                    </SubLink>
+                    <SubLink
+                      to="/PrintBill"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Patient Overview
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.barcodeDetails}
+                    onClick={() => toggleDropdown("barcodeDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaBarcode />
+                      </IconWrapper>
+                      Barcode
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.barcodeDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.barcodeDetails}>
+                    <SubLink
+                      to="/BarcodeGeneration"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Diagnostics Barcode Generation
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.sampleDetails}
+                    onClick={() => toggleDropdown("sampleDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaVial />
+                      </IconWrapper>
+                      Sample
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.sampleDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.sampleDetails}>
+                    <SubLink
+                      to="/SampleStatus"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Diagnostics Sample Collection
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.logisticsDetails}
+                    onClick={() => toggleDropdown("logisticsDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaTruck />
+                      </IconWrapper>
+                      Logistics
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.logisticsDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.logisticsDetails}>
+                    <SubLink
+                      to="/LogisticsTaskAssign"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Logistics Task Assigning
+                    </SubLink>
+                    <SubLink
+                      to="/LogisticsDashboard"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Logistics Dashboard
+                    </SubLink>
+                    <SubLink
+                      to="/LogisticsTracking"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Logistics Tracking
+                    </SubLink>
+                    <SubLink
+                      to="/TrackingHistory"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Tracking History
+                    </SubLink>
+                    <SubLink
+                      to="/Busfare"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Bus Sample Summary
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.routeDetails}
+                    onClick={() => toggleDropdown("routeDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaRoute />
+                      </IconWrapper>
+                      Route Master
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.routeDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.routeDetails}>
+                    <SubLink
+                      to="/RouteSetup"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Route Setup
+                    </SubLink>
+                    <SubLink
+                      to="/RouteAnalysisDashboard"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Route Analysis Report
+                    </SubLink>
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.salesDetails}
+                    onClick={() => toggleDropdown("salesDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaHandHoldingUsd />
+                      </IconWrapper>
+                      Sales
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.salesDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.salesDetails}>
+                    <SubLink
+                      to="/SalesVisit"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Sales Visit Form
+                    </SubLink>
+                    <SubLink
+                      to="/SalesVisitLogReport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Sales Visit Report
+                    </SubLink>
+                    <SubLink
+                      to="/SalesDashboard"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Sales Visit Dashboard
+                    </SubLink>
+
+                    <SubLink
+                      to="/salesplan"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      salesplan
+                    </SubLink>
+
+                    <SubLink
+                      to="/Salesreport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Salesreport
+                    </SubLink>
+
+
+                    <SubLink
+                      to="/Salessummary"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Salessummary
+                    </SubLink>
+
+                    <SubLink
+                      to="/SalesindividualReport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Sales Individual Report
+                    </SubLink>
+
+
+                  </DropdownContent>
+
+                  <DropdownHeader
+                    isOpen={dropdowns.financeDetails}
+                    onClick={() => toggleDropdown("financeDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaCoins />
+                      </IconWrapper>
+                      Finance
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.financeDetails} />
+                  </DropdownHeader>
+
+                  <DropdownContent isOpen={dropdowns.financeDetails}>
+                    <SubLink to="/Invoice" onClick={() => setIsSidebarOpen(false)}>
+                      Invoice
+                    </SubLink>
+                    <SubLink to="/Corporatecreditbilling" onClick={() => setIsSidebarOpen(false)}>
+                      Corporate Invoice
+                    </SubLink>
+                    <SubLink
+                      to="/CashTally"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Cash Tally
+                    </SubLink>
+                    <SubLink to="/Refund" onClick={() => setIsSidebarOpen(false)}>
+                      Refund
+                    </SubLink>
+                    <SubLink
+                      to="/Cancellation"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Cancellation
+                    </SubLink>
+                  </DropdownContent>
+
+                  <SectionDivider />
+
+                  <SidebarNavLink
+                    to="/PatientOverview"
+                    onClick={() => setIsSidebarOpen(false)}
+                  >
                     <IconWrapper>
-                      <FaUserInjured />
+                      <FaFileMedicalAlt />
                     </IconWrapper>
-                    Patient Details
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.patientDetails} />
-                </DropdownHeader>
+                    Report Dashboard
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.patientDetails}>
-                  <SubLink
-                    to="/AppointmentBooking"
+                  <SidebarNavLink
+                    to="/CHCReport"
                     onClick={() => setIsSidebarOpen(false)}
                   >
-                    Appointment Booking
-                  </SubLink>
-                  <SubLink
-                    to="/AppointmentList"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Appointment List
-                  </SubLink>
-                  <SubLink
-                    to="/PatientForm"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Registration
-                  </SubLink>
-                  <SubLink
-                    to="/EditPatient"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Edit Patient
-                  </SubLink>
-                  <SubLink
-                    to="/PatientRecordView"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Patient Record
-                  </SubLink>
-                  <SubLink to="/Estimate" onClick={() => setIsSidebarOpen(false)}>
-                    Bill Estimate
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.billingDetails}
-                  onClick={() => toggleDropdown("billingDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
                     <IconWrapper>
-                      <FaReceipt />
+                      <FaCheckDouble />
                     </IconWrapper>
-                    Billing
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.billingDetails} />
-                </DropdownHeader>
+                    Corporate Report Approval
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.billingDetails}>
-                  <SubLink
-                    to="/PatientBilling"
+                  <SidebarNavLink
+                    to="/TestEdit"
                     onClick={() => setIsSidebarOpen(false)}
                   >
-                    Diagnostics Billing
-                  </SubLink>
-                  <SubLink
-                    to="/PrintBill"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Patient Overview
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.barcodeDetails}
-                  onClick={() => toggleDropdown("barcodeDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
                     <IconWrapper>
-                      <FaBarcode />
+                      <FaFlask />
                     </IconWrapper>
-                    Barcode
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.barcodeDetails} />
-                </DropdownHeader>
+                    Test Edit
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.barcodeDetails}>
-                  <SubLink
-                    to="/BarcodeGeneration"
+                  <DropdownHeader
+                    isOpen={dropdowns.misDetails}
+                    onClick={() => toggleDropdown("misDetails")}
+                  >
+                    <div style={{ display: "flex", alignItems: "center" }}>
+                      <IconWrapper>
+                        <FaChartBar />
+                      </IconWrapper>
+                      MIS
+                    </div>
+                    <ChevronIcon isOpen={dropdowns.misDetails} />
+                  </DropdownHeader>
+                  <DropdownContent isOpen={dropdowns.misDetails}>
+                    <SubLink
+                      to="/PatientTAT"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Patient Summary
+                    </SubLink>
+                    <SubLink
+                      to="/Testcount"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Test Count
+                    </SubLink>
+                    <SubLink
+                      to="/LedgerBalance"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      B2B Ledger Balance
+                    </SubLink>
+                    <SubLink to="/MIS" onClick={() => setIsSidebarOpen(false)}>
+                      Overall TAT
+                    </SubLink>
+                    <SubLink
+                      to="/LogisticsTAT"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Logistics TAT
+                    </SubLink>
+                    <SubLink
+                      to="/CommunicationLogs"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Communication Logs
+                    </SubLink>
+                    <SubLink
+                      to="/OutsourcedSamples"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Outsourced Samples
+                    </SubLink>
+                    <SubLink
+                      to="/HomeCollectionReport"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Home Collection Report
+                    </SubLink>
+                    <SubLink
+                      to="/RejectedSamples"
+                      onClick={() => setIsSidebarOpen(false)}
+                    >
+                      Rejected Samples
+                    </SubLink>
+                  </DropdownContent>
+
+                  <SidebarNavLink
+                    to="/CustomerComplaints"
                     onClick={() => setIsSidebarOpen(false)}
                   >
-                    Diagnostics Barcode Generation
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.sampleDetails}
-                  onClick={() => toggleDropdown("sampleDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
                     <IconWrapper>
-                      <FaVial />
+                      <FaHeadset />
                     </IconWrapper>
-                    Sample
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.sampleDetails} />
-                </DropdownHeader>
+                    Customer Complaints
+                  </SidebarNavLink>
 
-                <DropdownContent isOpen={dropdowns.sampleDetails}>
-                  <SubLink
-                    to="/SampleStatus"
+
+
+                  <SidebarNavLink
+                    to="/FeedbackGrievanceReport"
                     onClick={() => setIsSidebarOpen(false)}
                   >
-                    Diagnostics Sample Collection
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.logisticsDetails}
-                  onClick={() => toggleDropdown("logisticsDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
                     <IconWrapper>
-                      <FaTruck />
+                      <TbReport />
                     </IconWrapper>
-                    Logistics
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.logisticsDetails} />
-                </DropdownHeader>
-
-                <DropdownContent isOpen={dropdowns.logisticsDetails}>
-                  <SubLink
-                    to="/LogisticsTaskAssign"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Logistics Task Assigning
-                  </SubLink>
-                  <SubLink
-                    to="/LogisticsDashboard"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Logistics Dashboard
-                  </SubLink>
-                  <SubLink
-                    to="/LogisticsTracking"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Logistics Tracking
-                  </SubLink>
-                  <SubLink
-                    to="/TrackingHistory"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Tracking History
-                  </SubLink>
-                  <SubLink
-                    to="/Busfare"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Bus Sample Summary
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.routeDetails}
-                  onClick={() => toggleDropdown("routeDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    <IconWrapper>
-                      <FaRoute />
-                    </IconWrapper>
-                    Route Master
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.routeDetails} />
-                </DropdownHeader>
-
-                <DropdownContent isOpen={dropdowns.routeDetails}>
-                  <SubLink
-                    to="/RouteSetup"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Route Setup
-                  </SubLink>
-                  <SubLink
-                    to="/RouteAnalysisDashboard"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Route Analysis Report
-                  </SubLink>
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.salesDetails}
-                  onClick={() => toggleDropdown("salesDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    <IconWrapper>
-                      <FaHandHoldingUsd />
-                    </IconWrapper>
-                    Sales
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.salesDetails} />
-                </DropdownHeader>
-
-                <DropdownContent isOpen={dropdowns.salesDetails}>
-                  <SubLink
-                    to="/SalesVisit"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Sales Visit Form
-                  </SubLink>
-                  <SubLink
-                    to="/SalesVisitLogReport"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Sales Visit Report
-                  </SubLink>
-                  <SubLink
-                    to="/SalesDashboard"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Sales Visit Dashboard
-                  </SubLink>
-
-                  <SubLink
-                    to="/salesplan"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    salesplan
-                  </SubLink>
-
-                  <SubLink
-                    to="/Salesreport"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Salesreport
-                  </SubLink>
-
-
-                  <SubLink
-                    to="/Salessummary"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Salessummary
-                  </SubLink>
-
-                  <SubLink
-                    to="/SalesindividualReport"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Sales Individual Report
-                  </SubLink>
-
-
-                </DropdownContent>
-
-                <DropdownHeader
-                  isOpen={dropdowns.financeDetails}
-                  onClick={() => toggleDropdown("financeDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    <IconWrapper>
-                      <FaCoins />
-                    </IconWrapper>
-                    Finance
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.financeDetails} />
-                </DropdownHeader>
-
-                <DropdownContent isOpen={dropdowns.financeDetails}>
-                  <SubLink to="/Invoice" onClick={() => setIsSidebarOpen(false)}>
-                    Invoice
-                  </SubLink>
-                  <SubLink to="/Corporatecreditbilling" onClick={() => setIsSidebarOpen(false)}>
-                    Corporate Invoice
-                  </SubLink>
-                  <SubLink
-                    to="/CashTally"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Cash Tally
-                  </SubLink>
-                  <SubLink to="/Refund" onClick={() => setIsSidebarOpen(false)}>
-                    Refund
-                  </SubLink>
-                  <SubLink
-                    to="/Cancellation"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Cancellation
-                  </SubLink>
-                </DropdownContent>
-
-                <SectionDivider />
-
-                <SidebarNavLink
-                  to="/PatientOverview"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaFileMedicalAlt />
-                  </IconWrapper>
-                  Report Dashboard
-                </SidebarNavLink>
-
-                <SidebarNavLink
-                  to="/CHCReport"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaCheckDouble />
-                  </IconWrapper>
-                  Corporate Report Approval
-                </SidebarNavLink>
-
-                <SidebarNavLink
-                  to="/TestEdit"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaFlask />
-                  </IconWrapper>
-                  Test Edit
-                </SidebarNavLink>
-
-                <DropdownHeader
-                  isOpen={dropdowns.misDetails}
-                  onClick={() => toggleDropdown("misDetails")}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    <IconWrapper>
-                      <FaChartBar />
-                    </IconWrapper>
-                    MIS
-                  </div>
-                  <ChevronIcon isOpen={dropdowns.misDetails} />
-                </DropdownHeader>
-                <DropdownContent isOpen={dropdowns.misDetails}>
-                  <SubLink
-                    to="/PatientTAT"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Patient Summary
-                  </SubLink>
-                  <SubLink
-                    to="/Testcount"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Test Count
-                  </SubLink>
-                  <SubLink
-                    to="/LedgerBalance"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    B2B Ledger Balance
-                  </SubLink>
-                  <SubLink to="/MIS" onClick={() => setIsSidebarOpen(false)}>
-                    Overall TAT
-                  </SubLink>
-                  <SubLink
-                    to="/LogisticsTAT"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Logistics TAT
-                  </SubLink>
-                  <SubLink
-                    to="/CommunicationLogs"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Communication Logs
-                  </SubLink>
-                  <SubLink
-                    to="/OutsourcedSamples"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Outsourced Samples
-                  </SubLink>
-                  <SubLink
-                    to="/HomeCollectionReport"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Home Collection Report
-                  </SubLink>
-                  <SubLink
-                    to="/RejectedSamples"
-                    onClick={() => setIsSidebarOpen(false)}
-                  >
-                    Rejected Samples
-                  </SubLink>
-                </DropdownContent>
-
-                <SidebarNavLink
-                  to="/CustomerComplaints"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <FaHeadset />
-                  </IconWrapper>
-                  Customer Complaints
-                </SidebarNavLink>
-
-
-
-                <SidebarNavLink
-                  to="/FeedbackGrievanceReport"
-                  onClick={() => setIsSidebarOpen(false)}
-                >
-                  <IconWrapper>
-                    <TbReport />
-                  </IconWrapper>
-                  Feedback & Grievance Report
-                </SidebarNavLink>
-              </>
-            )}
+                    Feedback & Grievance Report
+                  </SidebarNavLink>
+                </>
+              )}
 
             {role === "CEO" && (
               <>

@@ -82,6 +82,8 @@ function getUserRole(allowedActions) {
 
   } else if (allowedActions.includes("SD-R-HR")) {
     return "HR";
+  } else if (allowedActions.includes("SD-R-TAN")) {
+    return "TANHU";
   } else if (allowedActions.includes("SD-R-TC")) {
     return "TeleCalling"; // Default role if none of the specific roles are found
   }
